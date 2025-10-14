@@ -1,0 +1,7 @@
+{
+  "parent": "revisedrespawn:block/template_chalice",
+  "textures": {
+    "texture0": "revisedrespawn:block/respawn_chalice",
+    "particle": "minecraft:block/prismarine"
+  }
+}

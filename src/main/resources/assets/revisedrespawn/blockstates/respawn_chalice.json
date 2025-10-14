@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "revisedrespawn:block/respawn_chalice",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "revisedrespawn:block/respawn_chalice",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "revisedrespawn:block/respawn_chalice"
+    },
+    "facing=west": {
+      "model": "revisedrespawn:block/respawn_chalice",
+      "y": 90
+    }
+  }
+}
