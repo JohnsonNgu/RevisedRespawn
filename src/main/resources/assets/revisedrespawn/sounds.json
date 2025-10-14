@@ -1,0 +1,38 @@
+{
+  "block_chalice_use": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_use",
+    "sounds": [
+      "revisedrespawn:block_chalice_use"
+    ]
+  },
+  "block_chalice_place": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_place",
+    "sounds": [
+      "revisedrespawn:block_chalice_place"
+    ]
+  },
+  "block_chalice_break": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_break",
+    "sounds": [
+      "revisedrespawn:block_chalice_break"
+    ]
+  },
+  "block_chalice_step": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_step",
+    "sounds": [
+      "minecraft:block.amethyst_block.chime"
+    ]
+  },
+  "block_chalice_hit": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_hit",
+    "sounds": [
+      "minecraft:block.amethyst_block.hit"
+    ]
+  },
+  "block_chalice_fall": {
+    "subtitles": "sounds.revisedrespawn.block_chalice_fall",
+    "sounds": [
+      "minecraft:block.amethyst_block.hit"
+    ]
+  }
+}

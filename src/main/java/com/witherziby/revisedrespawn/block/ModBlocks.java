@@ -2,6 +2,7 @@ package com.witherziby.revisedrespawn.block;
 
 import com.witherziby.revisedrespawn.RevisedRespawn;
 import com.witherziby.revisedrespawn.item.ModItems;
+import com.witherziby.revisedrespawn.sound.ModSounds;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -22,10 +23,10 @@ public class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, RevisedRespawn.MODID);
 
     public static final RegistryObject<Block> RESPAWN_CHALICE = registerBlock("respawn_chalice",
-            () -> new RespawnChalice(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASS).strength(10.0f, 1200.0f).sound(SoundType.ANVIL)));
+            () -> new RespawnChalice(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASS).strength(10.0f, 1200.0f).sound(ModSounds.CHALICE_BLOCK_SOUNDS)));
 
     public static final RegistryObject<Block> FRAGILE_RESPAWN_CHALICE = registerBlock("fragile_respawn_chalice",
-            () -> new RespawnChalice(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noLootTable().instrument(NoteBlockInstrument.BASS).strength(10.0f, 1200.0f).sound(SoundType.ANVIL)));
+            () -> new RespawnChalice(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noLootTable().instrument(NoteBlockInstrument.BASS).strength(10.0f, 1200.0f).sound(ModSounds.CHALICE_BLOCK_SOUNDS)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> blockRegistry = BLOCKS.register(name, block);

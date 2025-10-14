@@ -2,5 +2,7 @@
   "block.revisedrespawn.respawn_chalice": "Respawn Chalice",
   "block.revisedrespawn.fragile_respawn_chalice": "Fragile Respawn Chalice",
 
+  "sounds.revisedrespawn.block_chalice_use": "Chalice used",
+
   "creativetab.respawn_tab": "Revised Respawn"
 }

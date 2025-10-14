@@ -1,8 +1,10 @@
 package com.witherziby.revisedrespawn.block;
 
+import com.witherziby.revisedrespawn.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -50,7 +52,9 @@ public class RespawnChalice extends Block {
                     true);
         }
 
-        return InteractionResult.PASS;
+        pLevel.playSeededSound(null, pPos.getX(), pPos.getY(), pPos.getZ(), ModSounds.CHALICE_USE.get(), SoundSource.BLOCKS, 1.0F, 1.0F, 0);
+
+        return InteractionResult.sidedSuccess(pLevel.isClientSide);
     }
 
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {

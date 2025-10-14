@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.witherziby.revisedrespawn.block.ModBlocks;
 import com.witherziby.revisedrespawn.item.ModCreativeModTabs;
 import com.witherziby.revisedrespawn.item.ModItems;
+import com.witherziby.revisedrespawn.sound.ModSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
@@ -40,6 +41,8 @@ public class RevisedRespawn
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+
+        ModSounds.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
 
