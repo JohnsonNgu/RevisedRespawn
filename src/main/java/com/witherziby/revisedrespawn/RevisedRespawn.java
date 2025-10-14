@@ -1,7 +1,11 @@
 package com.witherziby.revisedrespawn;
 
 import com.mojang.logging.LogUtils;
+import com.witherziby.revisedrespawn.block.ModBlocks;
+import com.witherziby.revisedrespawn.item.ModCreativeModTabs;
+import com.witherziby.revisedrespawn.item.ModItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -32,6 +36,11 @@ public class RevisedRespawn
 
         MinecraftForge.EVENT_BUS.register(this);
 
+        ModCreativeModTabs.register(modEventBus);
+
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
+
         modEventBus.addListener(this::addCreative);
 
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -49,7 +58,11 @@ public class RevisedRespawn
         Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
     }
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {}
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(ModBlocks.RESPAWN_CHALICE);
+        }
+    }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
