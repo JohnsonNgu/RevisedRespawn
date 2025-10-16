@@ -1,5 +1,6 @@
 package com.witherziby.revisedrespawn.event;
 
+import com.witherziby.revisedrespawn.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.BedBlock;
@@ -23,7 +24,12 @@ public class SpawnEventHandler {
 
         Block block = state.getBlock();
 
-        if (block instanceof BedBlock || block instanceof RespawnAnchorBlock) {
+        if (Config.disableBed && block instanceof BedBlock) {
+            event.setCanceled(true);
+            event.getEntity().sendSystemMessage(Component.literal("Respawn point not set."));
+        }
+
+        if (Config.disableRespawnAnchor && block instanceof RespawnAnchorBlock) {
             event.setCanceled(true);
             event.getEntity().sendSystemMessage(Component.literal("Respawn point not set."));
         }

@@ -1,12 +1,17 @@
 package com.witherziby.revisedrespawn.block;
 
+import com.witherziby.revisedrespawn.Config;
 import com.witherziby.revisedrespawn.sound.ModSounds;
+import com.witherziby.revisedrespawn.util.DimensionBlacklist;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -42,7 +47,15 @@ public class RespawnChalice extends Block {
 
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
 
-        if (!pLevel.isClientSide && pHand == InteractionHand.MAIN_HAND) {
+        if (DimensionBlacklist.isBlacklisted(pPlayer)) {
+            if (!pLevel.isClientSide) {
+                punish(pPlayer);
+            }
+
+            pLevel.playSeededSound(null, pPos.getX(), pPos.getY(), pPos.getZ(), ModSounds.CHALICE_BREAK.get(), SoundSource.BLOCKS, 1.0F, 2.0F, 0);
+
+            return InteractionResult.sidedSuccess(pLevel.isClientSide);
+        } else if (!pLevel.isClientSide && pHand == InteractionHand.MAIN_HAND) {
             ServerPlayer serverPlayer = (ServerPlayer) pPlayer;
             serverPlayer.setRespawnPosition(
                     pLevel.dimension(),
@@ -68,6 +81,13 @@ public class RespawnChalice extends Block {
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         pBuilder.add(FACING);
+    }
+
+    private void punish(Player pPlayer) {
+        pPlayer.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1, false, false, true));
+        pPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
+
+        pPlayer.displayClientMessage(Component.literal("You cannot set your spawn point here!"), false);
     }
 
 }
